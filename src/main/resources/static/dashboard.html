@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management Dashboard</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+
+            background:
+                    linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+
+            color: white;
+        }
+
+        /* Header */
+
+        .header {
+            text-align: center;
+            padding: 35px 20px 20px;
+        }
+
+        .header h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 17px;
+            opacity: 0.9;
+        }
+
+        /* Dashboard */
+
+        .dashboard {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        /* Cards */
+
+        .card {
+            min-height: 190px;
+
+            border-radius: 20px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-decoration: none;
+            color: white;
+
+            transition: 0.3s;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+        }
+
+        /* Different Colors */
+
+        .add {
+            background: linear-gradient(135deg, #00c853, #64dd17);
+        }
+
+        .remove {
+            background: linear-gradient(135deg, #ff1744, #ff5252);
+        }
+
+        .update {
+            background: linear-gradient(135deg, #ff9100, #ffca28);
+        }
+
+        .find {
+            background: linear-gradient(135deg, #2979ff, #00b0ff);
+        }
+
+        /* Icons */
+
+        .icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 25px;
+        }
+
+        .card p {
+            margin-top: 8px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 700px) {
+
+            .dashboard {
+                grid-template-columns: 1fr;
+                margin-top: 20px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Header -->
+
+<div class="header">
+
+    <h1>🎓 Student Management System</h1>
+
+    <p>Manage your students easily and quickly</p>
+
+</div>
+
+
+<!-- Dashboard -->
+
+<div class="dashboard">
+
+    <!-- Add Student -->
+
+    <a href="/add-student.html" class="card add">
+
+        <div class="icon">➕</div>
+
+        <h2>Add Student</h2>
+
+        <p>Register a new student</p>
+
+    </a>
+
+
+    <!-- Remove Student -->
+
+    <a href="/remove-student.html" class="card remove">
+
+        <div class="icon">🗑️</div>
+
+        <h2>Remove Student</h2>
+
+        <p>Delete student information</p>
+
+    </a>
+
+
+    <!-- Update Student -->
+
+    <a href="/update.html" class="card update">
+
+        <div class="icon">✏️</div>
+
+        <h2>Update Student</h2>
+
+        <p>Modify student information</p>
+
+    </a>
+
+
+    <!-- Find Student -->
+
+    <a href="/find-student.html" class="card find">
+
+        <div class="icon">🔍</div>
+
+        <h2>Find Student</h2>
+
+        <p>Search student information</p>
+
+    </a>
+
+</div>
+
+
+<!-- Footer -->
+
+<div class="footer">
+
+    © 2026 Student Management System
+
+</div>
+
+</body>
+</html>
+```

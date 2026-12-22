@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Registration</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 40px 20px;
+
+            background: linear-gradient(
+                    135deg,
+                    #8b2000 100%,
+                    #c1121f 50%,
+                    #404040 100%
+            );
+        }
+        /* MAIN CARD */
+
+        .container {
+            width: 100%;
+            max-width: 1050px;
+
+            min-height: 650px;
+
+            background: #ffffff;
+
+            display: flex;
+
+            border-radius: 24px;
+
+            overflow: hidden;
+
+            box-shadow:
+                    0 25px 70px rgba(30, 41, 59, 0.15);
+        }
+
+
+        /* LEFT SIDE */
+
+        .left {
+            width: 42%;
+
+            padding: 50px;
+
+            color: white;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background:
+                    linear-gradient(
+                            145deg,
+                            #111827 0%,
+                            #312e81 55%,
+                            #4f46e5 100%
+                    );
+        }
+
+        .left::before {
+            content: "";
+
+            position: absolute;
+
+            width: 300px;
+            height: 300px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.06);
+
+            top: -100px;
+            right: -100px;
+        }
+
+        .left::after {
+            content: "";
+
+            position: absolute;
+
+            width: 220px;
+            height: 220px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.05);
+
+            bottom: -80px;
+            left: -80px;
+        }
+
+        .brand {
+            position: relative;
+            z-index: 2;
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            letter-spacing: 1px;
+        }
+
+        .brand span {
+            color: #a5b4fc;
+        }
+
+        .left-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .left-content h1 {
+            font-size: 42px;
+
+            line-height: 1.15;
+
+            margin-bottom: 20px;
+        }
+
+        .left-content p {
+            color: #dbeafe;
+
+            font-size: 15px;
+
+            line-height: 1.8;
+
+            max-width: 360px;
+        }
+
+        /* ILLUSTRATION */
+
+        .illustration {
+            position: relative;
+
+            z-index: 2;
+
+            width: 170px;
+            height: 170px;
+
+            margin-bottom: 30px;
+
+            background:
+                    rgba(255, 255, 255, 0.1);
+
+            border-radius: 50%;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            border: 1px solid rgba(255,255,255,0.15);
+
+            box-shadow:
+                    0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .illustration .person {
+            font-size: 85px;
+        }
+
+        .bottom-text {
+            position: relative;
+            z-index: 2;
+
+            font-size: 13px;
+
+            color: #c7d2fe;
+        }
+
+
+        /* RIGHT SIDE */
+
+        .right {
+            width: 58%;
+
+            padding: 45px 50px;
+
+            background: #ffffff;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h2 {
+            font-size: 30px;
+
+            color: #111827;
+
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #64748b;
+
+            font-size: 14px;
+        }
+
+
+        /* FORM */
+
+        form {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 20px 18px;
+        }
+
+        .field {
+            display: flex;
+
+            flex-direction: column;
+        }
+
+        .field.full {
+            grid-column: span 2;
+        }
+
+        label {
+            font-size: 13px;
+
+            font-weight: 600;
+
+            color: #334155;
+
+            margin-bottom: 8px;
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+
+            left: 14px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            font-size: 16px;
+
+            color: #6366f1;
+        }
+
+        input {
+            width: 100%;
+
+            height: 46px;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 10px;
+
+            padding: 0 14px 0 43px;
+
+            font-size: 14px;
+
+            color: #1e293b;
+
+            outline: none;
+
+            background: #f8fafc;
+
+            transition: 0.25s;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+        }
+
+        input:focus {
+            background: #ffffff;
+
+            border-color: #6366f1;
+
+            box-shadow:
+                    0 0 0 4px rgba(99, 102, 241, 0.10);
+        }
+
+
+        /* BUTTON */
+
+        .register-btn {
+            grid-column: span 2;
+
+            height: 50px;
+
+            margin-top: 5px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background:
+                    linear-gradient(
+                            135deg,
+                            #4f46e5,
+                            #7c3aed
+                    );
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            box-shadow:
+                    0 10px 25px rgba(79, 70, 229, 0.25);
+
+            transition: 0.25s;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                    0 15px 30px rgba(79, 70, 229, 0.35);
+        }
+
+        .register-btn:active {
+            transform: translateY(0);
+        }
+
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+
+            margin-top: 22px;
+
+            font-size: 13px;
+
+            color: #94a3b8;
+        }
+
+        .footer a {
+            color: #4f46e5;
+
+            font-weight: 600;
+
+            text-decoration: none;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+
+            .container {
+                flex-direction: column;
+
+                max-width: 600px;
+            }
+
+            .left {
+                width: 100%;
+
+                min-height: 330px;
+
+                padding: 35px;
+            }
+
+            .right {
+                width: 100%;
+
+                padding: 35px;
+            }
+
+            .illustration {
+                width: 100px;
+                height: 100px;
+
+                margin-bottom: 15px;
+            }
+
+            .illustration .person {
+                font-size: 50px;
+            }
+
+            .left-content h1 {
+                font-size: 32px;
+            }
+        }
+
+
+        @media (max-width: 550px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .left {
+                padding: 28px;
+
+                min-height: 300px;
+            }
+
+            .right {
+                padding: 28px 22px;
+            }
+
+            form {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: span 1;
+            }
+
+            .register-btn {
+                grid-column: span 1;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- LEFT SIDE -->
+
+    <div class="left">
+
+        <div class="brand">
+            MY<span>ACCOUNT</span>
+        </div>
+
+
+        <div class="left-content">
+
+            <div class="illustration">
+                <div class="person">👨‍💻</div>
+            </div>
+
+            <h1>
+                Create Your<br>
+                Account
+            </h1>
+
+            <p>
+                Join us today and create your personal
+                account. Fill in your details and get
+                started in just a few seconds.
+            </p>
+
+        </div>
+
+
+        <div class="bottom-text">
+            © 2026 My Account. All rights reserved.
+        </div>
+
+    </div>
+
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="right">
+
+        <div class="heading">
+
+            <h2>Registration</h2>
+
+            <p>
+                Enter your information to create your account.
+            </p>
+
+        </div>
+
+
+        <form action="/registerUser" method="post">
+
+
+            <!-- ID -->
+
+            <div class="field">
+
+                <label>ID</label>
+
+                <div class="input-box">
+
+                    <span class="input-icon">🆔</span>
+
+                    <input
+                            type="number"
+                            name="id"
+                            placeholder="Enter ID"
+                            required>
+
+                </div>
+
+            </div>
+
+
+            <!-- NAME -->
+
+            <div class="field">
+
+                <label>Full Name</label>
+
+                <div class="input-box">
+
+                    <span class="input-icon">👤</span>
+
+                    <input
+                            type="text"
+                            name="name"
+                            placeholder="Enter your name"
+                            required>
+
+                </div>
+
+            </div>
+
+
+            <!-- AGE -->
+
+            <div class="field">
+
+                <label>Age</label>
+
+                <div class="input-box">
+
+                    <span class="input-icon">🎂</span>
+
+                    <input
+                            type="number"
+                            name="age"
+                            placeholder="Enter age"
+                            required>
+
+                </div>
+
+            </div>
+
+
+            <!-- PHONE -->
+
+            <div class="field">
+
+                <label>Phone Number</label>
+
+                <div class="input-box">
+
+                    <span class="input-icon">📱</span>
+
+                    <input
+                            type="number"
+                            name="phoneNumber"
+                            placeholder="Enter phone number"
+                            required>
+
+                </div>
+
+            </div>
+
+
+            <!-- ADDRESS -->
+
+            <div class="field full">
+
+                <label>Address</label>
+
+                <div class="input-box">
+
+                    <span class="input-icon">🏠</span>
+
+                    <input
+                            type="text"
+                            name="address"
+                            placeholder="Enter your complete address"
+                            required>
+
+                </div>
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="field">
+
+                <label>Email Address</label>
+
+                <div class="input-box">
+
+                    <span class="input-icon">✉️</span>
+
+                    <input
+                            type="email"
+                            name="email"
+                            placeholder="example@gmail.com"
+                            required>
+
+                </div>
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="field">
+
+                <label>Password</label>
+
+                <div class="input-box">
+
+                    <span class="input-icon">🔒</span>
+
+                    <input
+                            type="password"
+                            name="password"
+                            placeholder="Create password"
+                            required>
+
+                </div>
+
+            </div>
+
+
+            <!-- CITY -->
+
+            <div class="field full">
+
+                <label>City</label>
+
+                <div class="input-box">
+
+                    <span class="input-icon">📍</span>
+
+                    <input
+                            type="text"
+                            name="city"
+                            placeholder="Enter your city"
+                            required>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTON -->
+
+            <button type="submit" class="register-btn">
+                Create Account &nbsp; →
+            </button>
+
+        </form>
+
+
+        <div class="footer">
+            Already have an account?
+            <a href="/login">Login here</a>
+        </div>
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>

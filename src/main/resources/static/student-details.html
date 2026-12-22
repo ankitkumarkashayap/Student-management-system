@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Details</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .container {
+            width: 420px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #f06595);
+            color: white;
+
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .details {
+            padding: 25px;
+        }
+
+        .detail-box {
+            display: flex;
+            align-items: center;
+
+            padding: 15px;
+            margin-bottom: 15px;
+
+            border-radius: 12px;
+
+            background: #f5f7ff;
+
+            border-left: 5px solid #667eea;
+        }
+
+        .detail-box:nth-child(2) {
+            border-left-color: #20c997;
+        }
+
+        .detail-box:nth-child(3) {
+            border-left-color: #ff922b;
+        }
+
+        .detail-box:nth-child(4) {
+            border-left-color: #e64980;
+        }
+
+        .label {
+            width: 130px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .value {
+            color: #222;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .back-btn {
+            display: inline-block;
+
+            padding: 12px 25px;
+
+            background: linear-gradient(135deg, #667eea, #764ba2);
+
+            color: white;
+            text-decoration: none;
+
+            border-radius: 25px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="header">
+            <h1>🎓 Student Details</h1>
+            <p>Student Information</p>
+        </div>
+
+        <div class="details">
+
+            <div class="detail-box">
+                <div class="label">🆔 Student ID</div>
+                <div class="value" th:text="${student.id}">123</div>
+            </div>
+
+            <div class="detail-box">
+                <div class="label">📋 Roll Number</div>
+                <div class="value" th:text="${student.roll}">12001</div>
+            </div>
+
+            <div class="detail-box">
+                <div class="label">👤 Name</div>
+                <div class="value" th:text="${student.name}">
+                    Ankit Kumar
+                </div>
+            </div>
+
+            <div class="detail-box">
+                <div class="label">📱 Phone</div>
+                <div class="value" th:text="${student.phoneNumber}">
+                    8287795955
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <a href="/find-student.html" class="back-btn">
+                🔍 Search Another Student
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Details</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+
+            margin: 0;
+            padding: 0;
+
+            min-height: 100vh;
+
+            background:
+                    linear-gradient(
+                            135deg,
+                            #8b0000 0%,
+                            #c1121f 50%,
+                            #e63946 100%
+                    );
+        }
+
+        .container {
+            width: 400px;
+
+            margin: 70px auto;
+
+            background:
+                    linear-gradient(
+                            145deg,
+                            #fff5f5,
+                            #ffe1e1
+                    );
+
+            padding: 30px;
+
+            border-radius: 18px;
+
+            border: 1px solid #ffb3b3;
+
+            box-shadow:
+                    0 15px 40px rgba(70, 0, 0, 0.35);
+        }
+
+        h2 {
+            text-align: center;
+
+            margin-bottom: 25px;
+
+            color: #8b0000;
+        }
+
+        .detail {
+            padding: 14px;
+
+            margin: 12px 0;
+
+            background:
+                    linear-gradient(
+                            135deg,
+                            #ffffff,
+                            #ffe8e8
+                    );
+
+            border-left: 5px solid #c1121f;
+
+            border-radius: 8px;
+
+            box-shadow:
+                    0 3px 10px rgba(139, 0, 0, 0.10);
+        }
+
+        .label {
+            font-weight: bold;
+
+            color: #8b0000;
+        }
+
+        .search {
+            margin-bottom: 30px;
+        }
+
+        input {
+            width: 100%;
+
+            padding: 12px;
+
+            box-sizing: border-box;
+
+            margin-top: 8px;
+
+            border: 2px solid #ffb3b3;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            background-color: #fffafa;
+
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #c1121f;
+
+            box-shadow:
+                    0 0 0 3px rgba(193, 18, 31, 0.12);
+        }
+
+        button {
+            width: 100%;
+
+            padding: 12px;
+
+            margin-top: 12px;
+
+            background:
+                    linear-gradient(
+                            135deg,
+                            #8b0000,
+                            #c1121f
+                    );
+
+            color: white;
+
+            border: none;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background:
+                    linear-gradient(
+                            135deg,
+                            #a00000,
+                            #e63946
+                    );
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                    0 8px 20px rgba(139, 0, 0, 0.30);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Find Student</h2>
+
+    <!-- ID se student search -->
+
+    <form action="/fetchStudentById" method="get">
+
+        <div class="search">
+
+            <label>Enter Student ID:</label>
+
+            <input
+                    type="number"
+                    name="id"
+                    placeholder="Enter Student ID"
+                    required>
+
+            <button type="submit">
+                Fetch Student
+            </button>
+
+        </div>
+
+    </form>
+
+
+    <!-- Student Details -->
+
+    <h2>Student Details</h2>
+
+    <div class="detail">
+
+        <span class="label">ID:</span>
+
+        <span th:text="${student.id}"></span>
+
+    </div>
+
+
+    <div class="detail">
+
+        <span class="label">Roll:</span>
+
+        <span th:text="${student.roll}"></span>
+
+    </div>
+
+
+    <div class="detail">
+
+        <span class="label">Name:</span>
+
+        <span th:text="${student.name}"></span>
+
+    </div>
+
+
+    <div class="detail">
+
+        <span class="label">Phone Number:</span>
+
+        <span th:text="${student.phoneNumber}"></span>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
